@@ -34,10 +34,10 @@ interface ResumeData {
 }
 
 export const DATA: ResumeData = {
-	name: 'Your Name',
-	initials: 'YN',
+	name: 'Pablo Jean Louis',
+	initials: 'PJL',
 	url: 'https://yourwebsite.com',
-	location: 'Your Location',
+	location: 'Toulouse',
 	description: 'Your description here',
 	summary: 'Your summary here',
 	avatarUrl: '/avatar.jpg',
@@ -53,7 +53,7 @@ export const DATA: ResumeData = {
 		social: {
 			GitHub: {
 				name: 'GitHub',
-				url: 'https://github.com/yourusername',
+				url: 'https://github.com/NotGrafik',
 				icon: 'https://cdn.simpleicons.org/github/000000',
 				dark_icon: 'https://cdn.simpleicons.org/github/ffffff',
 				navbar: true
@@ -61,19 +61,12 @@ export const DATA: ResumeData = {
 			LinkedIn: {
 				name: 'LinkedIn',
 				url: 'https://linkedin.com/in/yourusername',
-				icon: 'https://cdn.simpleicons.org/linkedin',
-				navbar: true
-			},
-			X: {
-				name: 'X',
-				url: 'https://x.com/yourusername',
-				icon: 'https://cdn.simpleicons.org/x/000000',
-				dark_icon: 'https://cdn.simpleicons.org/x/ffffff',
+				icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/LinkedIn_icon.svg/3840px-LinkedIn_icon.svg.png',
 				navbar: true
 			},
 			email: {
 				name: 'Send Email',
-				url: 'mailto:hello@example.com',
+				url: 'mailto:pablo.jeanlouis.pro@gmail.com',
 				icon: 'https://cdn.simpleicons.org/gmail',
 				navbar: true
 			}

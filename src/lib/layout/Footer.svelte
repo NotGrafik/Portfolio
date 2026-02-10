@@ -11,10 +11,6 @@
 					name: 'Email Collection'
 				},
 				{
-					href: '/pricing',
-					name: 'Pricing'
-				},
-				{
 					href: '/faq',
 					name: 'FAQ'
 				}
@@ -89,7 +85,7 @@
 						/><path d="M9 3v7" /><path d="M21 10h-7" /><path d="M3 15h9" /></svg
 					>
 					<span class="self-center whitespace-nowrap text-2xl font-semibold dark:text-white">
-						Svee UI
+						My portfolio
 					</span>
 				</a>
 				<p class="max-w-xs">UI Library for Design Engineers</p>

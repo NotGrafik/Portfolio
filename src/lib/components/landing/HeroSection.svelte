@@ -1,14 +1,18 @@
 <script lang="ts">
-	import { ArrowRightIcon } from 'lucide-svelte';
+	import * as Carousel from "$lib/components/ui/carousel/index.js";
+	import Autoplay from "embla-carousel-autoplay";
+	import * as Card from "$lib/components/ui/card/index.js";
 	import AnimatedShinyText from '$lib/components/magic/AnimatedShinyText/AnimatedShinyText.svelte';
 	import BorderBeam from '$lib/components/magic/borderbeam/BorderBeam.svelte';
-	import Button from '$lib/components/ui/button/button.svelte';
 	import type { ObserverEventDetails } from 'svelte-inview';
 	import { inview } from 'svelte-inview';
 
-	// Images
-	import HeroDarkImg from '$lib/imgs/hero-dark.png';
-	import HeroLightImg from '$lib/imgs/hero-light.png';
+	let imgCarousel = [
+		'/imgs/Spotlight.png',
+		'/imgs/Insightly.png',
+		'/imgs/StatsRoyale.png'
+	]
+
 	let inView = false;
 	const handleChange = ({ detail }: CustomEvent<ObserverEventDetails>) => {
 		// console.log(detail);
@@ -18,14 +22,11 @@
 
 <section id="hero" class="relative mx-auto mt-32 max-w-7xl px-6 text-center md:px-8">
 	<div
-		class="backdrop-filter-[12px] group inline-flex h-7 -translate-y-4 animate-fade-in items-center justify-between gap-1 rounded-full border border-white/5 bg-white/10 px-3 text-xs text-white opacity-0 transition-all ease-in hover:cursor-pointer hover:bg-white/20 dark:text-black"
+		class="backdrop-filter-[12px] group inline-flex h-7 -translate-y-4 animate-fade-in items-center justify-between gap-1 rounded-full border border-white/5 bg-white/10 px-3 text-xs text-white opacity-0 transition-all ease-in dark:text-black"
 	>
 		<AnimatedShinyText class="inline-flex items-center justify-center">
 			<span>✨ Introducing Pablo's Portolio</span>
 			{' '}
-			<ArrowRightIcon
-				class="ml-1 size-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5"
-			/>
 		</AnimatedShinyText>
 	</div>
 	<h1
@@ -41,8 +42,7 @@
 		Hey, my name is Pablo, and I'm a passionate FullStack Developer with expertise in building dynamic web applications using modern technologies like
 		<br class="hidden md:block" />
 		{' '}
-		Tailwind CSS, <a href="https://svelte.dev" class="underline underline-offset-2">Svelte</a>, and
-		<a href="https://animation-svelte.vercel.app" class="underline underline-offset-2">Svelte Animations</a>.
+		<a href="https://vuejs.org" class="underline underline-offset-2">VueJS/TS</a>, <a href="https://svelte.dev" class="underline underline-offset-2">Svelte</a>, <a href="https://reactjs.org" class="underline underline-offset-2">React</a>, <a href="https://python.org" class="underline underline-offset-2">Python</a>, <a href="https://typescriptlang.org" class="underline underline-offset-2">TypeScript</a>, and more.
 	</p>
 	<div
 		use:inview={{
@@ -50,7 +50,7 @@
 			rootMargin: '-100px'
 		}}
 		on:inview_change={handleChange}
-		class="relative mt-32 animate-fade-up opacity-0 [--animation-delay:400ms] [perspective:2000px] after:absolute after:inset-0 after:z-50 after:[background:linear-gradient(to_top,hsl(var(--background))_30%,transparent)]"
+		class="relative mt-32 animate-fade-up opacity-0 [--animation-delay:400ms] [perspective:2000px] after:pointer-events-none after:absolute after:inset-0 after:z-50 after:[background:linear-gradient(to_top,hsl(var(--background))_30%,transparent)]"
 	>
 		<div
 			class="rounded-xl border border-white/10 bg-white bg-opacity-[0.01] before:absolute before:bottom-1/2 before:left-0 before:top-0 before:size-full before:opacity-0 before:[background-image:linear-gradient(to_bottom,var(--color-one),var(--color-one),transparent_40%)] before:[filter:blur(180px)] {inView
@@ -65,16 +65,31 @@
 				colorTo="var(--color-two)"
 			/>
 
-			<img
-				src={HeroDarkImg}
-				alt="HeroDarkImage"
-				class="relative hidden size-full rounded-[inherit] border object-contain dark:block"
-			/>
-			<img
-				src={HeroLightImg}
-				alt="HeroLightImage"
-				class="relative block size-full rounded-[inherit] border object-contain dark:hidden"
-			/>
+			<Carousel.Root class="w-full z-50 rounded-xl"
+				plugins={[
+					Autoplay({
+					delay: 7000,
+					}),
+				]}
+			>
+				<Carousel.Content>
+				{#each imgCarousel as img, i}
+				<Carousel.Item>
+					<Card.Root>
+					<Card.Content
+					class="flex items-center justify-center p-6 w-full aspect-video rounded-xl"
+					>
+						<img
+						src={img}
+						alt={`Hero Image ${i + 1}`}
+						class="object-cover rounded-xl"
+						/>
+					</Card.Content>
+					</Card.Root>
+				</Carousel.Item>
+				{/each}
+				</Carousel.Content>
+			</Carousel.Root>
 		</div>
 	</div>
 </section>
