@@ -6,6 +6,7 @@
 	import BorderBeam from '$lib/components/magic/borderbeam/BorderBeam.svelte';
 	import type { ObserverEventDetails } from 'svelte-inview';
 	import { inview } from 'svelte-inview';
+	import Button from "../ui/button/button.svelte";
 
 	let imgCarousel = [
 		'/imgs/Spotlight.png',
@@ -91,5 +92,12 @@
 				</Carousel.Content>
 			</Carousel.Root>
 		</div>
+	</div>
+	<div class="flex flex-col items-center justify-center mt-12">
+		<h1 class="text-3xl font-bold lg:text-4xl">Do you want to see in detail?</h1>
+		<p class="mt-2">Explore my projects, skills, and experience in depth.</p>
+		<Button size="lg" variant="outline" href="#" class="group mt-4 rounded-[2rem] px-6">
+			Explore My Work
+		</Button>
 	</div>
 </section>
